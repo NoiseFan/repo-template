@@ -23,36 +23,4 @@ export default antfu(
       '**/tests/fixtures',
     ],
   },
-  {
-    files: ['**/*.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: ['src/*'],
-              message: 'Use @/ aliases instead of src/ import paths.',
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    files: ['src/rules/**/*.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              regex: '^(?:src/|@/rules(?:$|/(?!shared/)))',
-              message: 'Use @/ aliases and keep shared rule helpers in @/rules/shared.',
-            },
-          ],
-        },
-      ],
-    },
-  },
 )
