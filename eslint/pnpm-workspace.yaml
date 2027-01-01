@@ -1,0 +1,32 @@
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
+shellEmulator: true
+
+allowBuilds:
+  esbuild: true
+  simple-git-hooks: false
+
+catalogs:
+  build:
+    tsdown: ^0.23.8
+  dev:
+    jiti: ^2.7.0
+    typescript: ^6.0.3
+  lint:
+    '@antfu/eslint-config': ^10.0.0
+    eslint: 10.16.0
+    eslint-plugin-slop: ^0.1.3
+    eslint-plugin-sonarjs: ^4.2.2
+    eslint-typegen: ^2.3.2
+    eslint-vitest-rule-tester: ^3.2.0
+  script:
+    bumpp: ^12.3.0
+    lint-staged: ^17.6.3
+    simple-git-hooks: ^2.14.0
+    tsx: ^4.23.15
+  test:
+    '@vitest/coverage-v8': ^5.1.2
+    vitest: ^5.1.2
+  types:
+    '@types/node': ^26.6.11

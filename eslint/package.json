@@ -1,0 +1,82 @@
+{
+  "name": "eslint-plugin-starter",
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@12.27.0",
+  "description": "Custom ESLint rules for JavaScript",
+  "author": "noisefan <https://github.com/NoiseFan>",
+  "license": "MIT",
+  "homepage": "https://github.com/NoiseFan/eslint-plugin-starter#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoiseFan/eslint-plugin-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NoiseFan/eslint-plugin-starter/issues"
+  },
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "pnpm run lint --fix",
+    "build": "pnpm gen:types && tsdown",
+    "dev": "pnpm gen:types && tsdown --watch",
+    "gen:types": "tsx scripts/typegen.ts",
+    "gen:rules": "tsx scripts/readme.ts",
+    "test": "vitest",
+    "test:cov": "vitest --coverage",
+    "typecheck": "pnpm gen:types && tsc --noEmit",
+    "ci": "pnpm lint && pnpm typecheck && pnpm test:cov --run && pnpm build",
+    "release": "bumpp --execute \"pnpm gen:rules\"",
+    "publish:ci": "tsx scripts/publish.ts",
+    "prepack": "pnpm gen:rules && pnpm build",
+    "prepare": "test ! -d .git || simple-git-hooks"
+  },
+  "peerDependencies": {
+    "eslint": "^9.30.0 || ^10.0.0"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:lint",
+    "@types/node": "catalog:types",
+    "@vitest/coverage-v8": "catalog:test",
+    "bumpp": "catalog:script",
+    "eslint": "catalog:lint",
+    "eslint-plugin-slop": "catalog:lint",
+    "eslint-plugin-sonarjs": "catalog:lint",
+    "eslint-typegen": "catalog:lint",
+    "eslint-vitest-rule-tester": "catalog:lint",
+    "jiti": "catalog:dev",
+    "lint-staged": "catalog:script",
+    "simple-git-hooks": "catalog:script",
+    "tsdown": "catalog:build",
+    "tsx": "catalog:script",
+    "typescript": "catalog:dev",
+    "vitest": "catalog:test"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,mjs,ts,md,yml,yaml,json,json5}": [
+      "eslint --cache --fix --no-warn-ignored"
+    ]
+  }
+}

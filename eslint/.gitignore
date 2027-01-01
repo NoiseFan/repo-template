@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+src/typegen.d.ts
+*.log
+.DS_Store
+.eslintcache
+.local
+.idea
+.env
+.env.*
+package.tgz
